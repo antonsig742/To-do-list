@@ -42,10 +42,10 @@ class Deadline:
         Вставляет задачу в дерево по дедлайну
         При совпадении дедлайнов новая задача идёт в правое поддерево
         """
-        self.root = self._insert_recursive(self.root, task)
+        self.root = self.insert_recursive(self.root, task)
         self.size += 1
 
-    def _insert_recursive(self, node, task):
+    def insert_recursive(self, node, task):
         """
         Рекурсивная вставка задачи в поддерево
         Возвразает новый узел поддерева.
@@ -54,29 +54,29 @@ class Deadline:
             return Treenode(task)
 
         if task.deadline <= node.task.deadline:
-            node.left = self._insert_recursive(node.left, task)
+            node.left = self.insert_recursive(node.left, task)
         else:
-            node.right = self._insert_recursive(node.right, task)
+            node.right = self.insert_recursive(node.right, task)
 
         return node
 
-    def inorder(self) -> list[Task]:
+    def inorder(self):
         """
         Рекурсивный симметричный обход дерева.
         Возвращает задачи, отсортированные по возрастанию дедлайна.
         """
         result = []
-        self._inorder_recursive(self.root, result)
+        self.inorder_recursive(self.root, result)
         return result
 
-    def _inorder_recursive(self, node, result):
+    def inorder_recursive(self, node, result):
         """
         Рекурсивная часть симметричного обхода.
         """
         if node is not None:
-            self._inorder_recursive(node.left, result)
+            self.inorder_recursive(node.left, result)
             result.append(node.task)
-            self._inorder_recursive(node.right, result)
+            self.inorder_recursive(node.right, result)
 
     def find_earliest(self):
         """
